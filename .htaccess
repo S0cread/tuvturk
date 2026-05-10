@@ -1,0 +1,31 @@
+# Apache mod_rewrite etkinleştir
+RewriteEngine On
+
+# config.php'ye doğrudan erişimi engelle
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# .htaccess dosyasına erişimi engelle
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# SQL dosyalarına erişimi engelle
+<FilesMatch "\.(sql|ini|log|env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Gizli klasörlere erişimi engelle
+RedirectMatch 403 /\.git(/|$)
+RedirectMatch 403 /\.svn(/|$)
+RedirectMatch 403 /\.env$
+
+# Sunucu bilgilerini gizle
+ServerSignature Off
+
+# PHP ayarlarını gizle
+php_flag expose_php Off
